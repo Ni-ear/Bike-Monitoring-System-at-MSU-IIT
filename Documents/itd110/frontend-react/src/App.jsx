@@ -22,21 +22,31 @@ function App() {
     } catch (err) { console.error('Fetch Error:', err); }
   };
 
-  const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
     e.preventDefault();
+    const dataToSend = {
+      ...formData,
+      age: Number(formData.age),
+      allowance: Number(formData.allowance),
+      gwa: Number(formData.gwa),
+      yearLevel: Number(formData.yearLevel),
+      unitsEnrolled: Number(formData.unitsEnrolled)
+    };
+
     try {
       if (isEditing) {
-        await axios.put(`${API_URL}/${editId}`, formData);
+        await axios.put(`${API_URL}/${editId}`, dataToSend);
         setIsEditing(false);
         setEditId(null);
       } else {
-        await axios.post(API_URL, formData);
+        await axios.post(API_URL, dataToSend);
       }
       resetForm();
       fetchStudents();
-    } catch (err) { alert(err.response?.data?.message || 'Error saving record.'); }
+    } catch (err) { 
+      alert(err.response?.data?.message || 'Error saving record.'); 
+    }
   };
-
   const resetForm = () => {
     setFormData({ name: '', email: '', course: '', age: '', allowance: '', gwa: '', yearLevel: '', unitsEnrolled: '' });
     setIsEditing(false);
