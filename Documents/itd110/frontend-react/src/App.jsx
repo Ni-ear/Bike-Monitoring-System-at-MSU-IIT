@@ -26,11 +26,11 @@ const handleSubmit = async (e) => {
     e.preventDefault();
     const dataToSend = {
       ...formData,
-      age: Number(formData.age),
-      allowance: Number(formData.allowance),
+      age: Math.max(0, Number(formData.age)),
+      allowance: Math.max(0, Number(formData.allowance)),
       gwa: Number(formData.gwa),
       yearLevel: Number(formData.yearLevel),
-      unitsEnrolled: Number(formData.unitsEnrolled)
+      unitsEnrolled: Math.max(0, Number(formData.unitsEnrolled))
     };
 
     try {
