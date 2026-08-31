@@ -1,5 +1,9 @@
 ## Getting Started
 
+
+https://github.com/user-attachments/assets/b3e02dfb-f5a6-4ea6-a1d3-d39d0309776c
+
+
 ### Prerequisites
 - Node.js (v18+)
 - MongoDB (local install or a MongoDB Atlas account)
